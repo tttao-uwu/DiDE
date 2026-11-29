@@ -14,19 +14,7 @@ def palette_voronoi(
     width: int = 518,
     height: int = 518,
 ) -> Image.Image:
-    """读取颜色图像，提取主色并返回随机 Voronoi 色块图（PIL RGB 图像）。
 
-    Args:
-        image_path: 输入图像路径。
-        n_colors: 使用 KMeans 提取的主色数量，默认 5。
-        k: 控制随机中心数量，总数为 n_colors * k，默认 5。
-        width: 输出图像宽度，默认 518。
-        height: 输出图像高度，默认 518。
-
-    Returns:
-        PIL.Image.Image，可直接使用或调用 .save(path) 保存。
-        每次调用都会重新随机生成色块布局。
-    """
     for name, value in (
         ("n_colors", n_colors), ("k", k), ("width", width), ("height", height)
     ):
@@ -44,7 +32,7 @@ def palette_voronoi(
     colors = kmeans.cluster_centers_.astype(np.uint8)
 
     n_centers = n_colors * k
-    rng = np.random.default_rng()
+    rng = np.random.default_rng(42)
     cx = rng.integers(0, width, size=n_centers)
     cy = rng.integers(0, height, size=n_centers)
     color_indices = rng.integers(0, n_colors, size=n_centers)
@@ -61,17 +49,7 @@ def turn_gray(
     image_path: str | os.PathLike,
     brightness_factor: float = 1.15,
 ) -> Image.Image:
-    """读取图像并返回保留原始透明度的灰度 RGBA 图像。
 
-    Args:
-        image_path: 输入图像路径。
-        brightness_factor: 灰度亮度倍数，默认 1.15，与 turn_gray.py 一致。
-
-    Returns:
-        PIL.Image.Image，尺寸与输入相同，可调用 .save(path) 保存为 PNG。
-        RGB 三通道均为灰度值，alpha 通道保持不变；原图 RGB 三通道
-        均大于 240 的像素恢复为纯白，不进行颜色反相。
-    """
     with Image.open(image_path) as image:
         rgba = image.convert("RGBA")
 
