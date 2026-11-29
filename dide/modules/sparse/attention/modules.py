@@ -291,7 +291,7 @@ class SparseMultiHeadAttention(nn.Module):
             
             index_channel = top_k_channels(h2_feats_viewed, num_channels=1024) 
             
-            channel_txu = torch.cat([index_channel[:300]])
+            channel_txu = torch.cat([index_channel[:256]])
             channel_txu_iszero = torch.ones_like(k0_feats[0], dtype=torch.bool)
             channel_txu_iszero[channel_txu] = 0 
     
