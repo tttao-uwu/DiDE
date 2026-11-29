@@ -1,5 +1,4 @@
 import os
-os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 os.environ['ATTN_BACKEND'] = 'xformers'   # Can be 'flash-attn' or 'xformers', default is 'flash-attn'
 import argparse
 import imageio
@@ -34,7 +33,7 @@ def load_images(path):
 image_content = load_images(args.cnt)
 
 
-image_texture = [turn_gray(load_images(args.sty))]
+image_texture = [turn_gray(args.sty)]
 
 # NOTE: n_colors = the number of main colors extracted from the color image
 image_color = [palette_voronoi(args.color, n_colors=3, k=5, width=518, height=518)]
